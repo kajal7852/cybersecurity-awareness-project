@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security Awareness Portal</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+}
+
+.container{
+width:420px;
+background:#fff;
+padding:35px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+animation:fadeIn 1s ease;
+}
+
+.logo{
+text-align:center;
+font-size:28px;
+font-weight:bold;
+color:#2563eb;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+color:#666;
+margin-bottom:25px;
+font-size:14px;
+}
+
+.input-group{
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:14px;
+border:1px solid #ccc;
+border-radius:10px;
+font-size:15px;
+outline:none;
+}
+
+input:focus{
+border-color:#2563eb;
+}
+
+.password-container{
+position:relative;
+}
+
+.toggle{
+position:absolute;
+right:15px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+font-size:13px;
+color:#2563eb;
+}
+
+#emailStatus{
+font-size:12px;
+margin-top:5px;
+}
+
+#strength{
+margin-top:8px;
+font-size:13px;
+font-weight:bold;
+}
+
+button{
+width:100%;
+padding:14px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+.notice{
+margin-top:20px;
+font-size:12px;
+text-align:center;
+color:#777;
+}
+
+.tip-box{
+margin-top:20px;
+padding:12px;
+background:#f1f5f9;
+border-radius:10px;
+font-size:13px;
+}
+
+#tip{
+font-weight:500;
+}
+
+.result{
+display:none;
+margin-top:20px;
+padding:15px;
+background:#dcfce7;
+border-radius:10px;
+color:#166534;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+CyberSecure
+</div>
+
+<div class="subtitle">
+Security Awareness Training Portal
+</div>
+
+<div class="input-group">
+<input
+type="email"
+id="email"
+placeholder="Corporate Email">
+<div id="emailStatus"></div>
+</div>
+
+<div class="input-group password-container">
+<input
+type="password"
+id="password"
+placeholder="Password">
+<span class="toggle" onclick="togglePassword()">Show</span>
+<div id="strength"></div>
+</div>
+
+<button onclick="showAwarenessMessage()">
+Continue
+</button>
+
+<div class="result" id="resultBox">
+<h3>Cybersecurity Awareness Simulation</h3>
+<br>
+<p>
+This was a training demonstration.
+Always verify:
+</p>
+
+<ul>
+<li>Website URL</li>
+<li>HTTPS connection</li>
+<li>Sender identity</li>
+<li>Unexpected login requests</li>
+</ul>
+
+</div>
+
+<div class="tip-box">
+💡 Security Tip:
+<div id="tip"></div>
+</div>
+<div class="feedback-section">
+
+<a href="https://forms.gle/JgoRGgyvbxhBuLdq5" target="_blank">
+
+<button class="feedback-btn">
+Give Feedback
+</button>
+
+</a>
+
+</div>
+
+<div class="notice">
+Educational awareness simulation only.
+No information is stored or transmitted.
+</div>
+
+</div>
+
+<script>
+
+const email=document.getElementById("email");
+const password=document.getElementById("password");
+
+email.addEventListener("input",()=>{
+
+let status=document.getElementById("emailStatus");
+
+if(email.value.includes("@") &&
+email.value.includes(".")){
+
+status.innerHTML="✅ Valid email format";
+status.style.color="green";
+}
+else{
+
+status.innerHTML="❌ Invalid email format";
+status.style.color="red";
+}
+});
+
+password.addEventListener("input",()=>{
+
+let strength=document.getElementById("strength");
+
+let value=password.value;
+
+if(value.length<6){
+
+strength.innerHTML="Weak Password";
+strength.style.color="red";
+}
+else if(value.length<10){
+
+strength.innerHTML="Medium Password";
+strength.style.color="orange";
+}
+else{
+
+strength.innerHTML="Strong Password";
+strength.style.color="green";
+}
+});
+
+function togglePassword(){
+
+if(password.type==="password"){
+password.type="text";
+}
+else{
+password.type="password";
+}
+}
+
+function showAwarenessMessage(){
+
+document
+.getElementById("resultBox")
+.style.display="block";
+}
+
+const tips=[
+
+"Check the URL before entering credentials.",
+
+"Enable Multi-Factor Authentication.",
+
+"Do not click suspicious email links.",
+
+"Verify the sender's email address.",
+
+"Use unique passwords for every account.",
+
+"Report suspicious emails immediately."
+];
+
+let randomTip=
+tips[Math.floor(Math.random()*tips.length)];
+
+document.getElementById("tip").innerHTML=randomTip;
+
+</script>
+
+</body>
+</html>
